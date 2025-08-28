@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMP Nusantara Krian</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1e40af;
+            --primary-hover: #1d4ed8;
+            --secondary-color: #059669;
+            --secondary-hover: #047857;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            transition: background 0.5s ease;
+        }
+        
+        /* Enhanced Card Hover Effects */
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .card-hover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.6s ease;
+            z-index: 1;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+        .card-hover:hover::before {
+            left: 100%;
+        }
+
+        /* Button Hover Effects */
+        .btn-hover {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .btn-hover::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+        .btn-hover:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        .btn-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Navigation Hover Effects */
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .nav-link:hover {
+            transform: translateY(-1px);
+        }
+
+        /* Gallery Item Enhanced Effects */
+        .gallery-item {
+            aspect-ratio: 1;
+            overflow: hidden;
+            position: relative;
+            border-radius: 12px;
+            transition: all 0.4s ease;
+        }
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, rgba(30, 64, 175, 0.8), rgba(5, 150, 105, 0.8));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .gallery-item img {
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        .gallery-item:hover img {
+            transform: scale(1.15);
+        }
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        /* Text Hover Effects */
+        .text-hover {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .text-hover:hover {
+            color: var(--primary-color);
+            transform: translateX(5px);
+        }
+
+        /* Pulse Animation */
+        .pulse-hover:hover {
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Glow Effect */
+        .glow-hover {
+            transition: all 0.3s ease;
+        }
+        .glow-hover:hover {
+            box-shadow: 0 0 20px rgba(30, 64, 175, 0.5);
+        }
+
+        /* Fade In Animation */
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+        @keyframes fadeIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0);
+            }
+        }
+
+        /* Slide In Animation */
+        .slide-in-left {
+            animation: slideInLeft 0.6s ease-out;
+        }
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide-in-right {
+            animation: slideInRight 0.6s ease-out;
+        }
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Icon Hover Effects */
+        .icon-hover {
+            transition: all 0.3s ease;
+        }
+        .icon-hover:hover {
+            transform: rotate(360deg) scale(1.2);
+            color: var(--primary-color);
+        }
+
+        /* Theme Color Classes */
+        .theme-primary {
+            background-color: var(--primary-color);
+        }
+        .theme-primary:hover {
+            background-color: var(--primary-hover);
+        }
+        .theme-secondary {
+            background-color: var(--secondary-color);
+        }
+        .theme-secondary:hover {
+            background-color: var(--secondary-hover);
+        }
+        .theme-text {
+            color: var(--primary-color);
+        }
+        .theme-border {
+            border-color: var(--primary-color);
+        }
+
+        /* Loading Animation */
+        .loading {
+            position: relative;
+            overflow: hidden;
+        }
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: loading 1.5s infinite;
+        }
+        @keyframes loading {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* Smooth Transitions */
+        * {
+            transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        /* Custom Font Loading */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@300;400;600;700&family=Lato:wght@300;400;700&family=Montserrat:wght@300;400;500;600;700&family=Nunito:wght@300;400;600;700&family=Source+Sans+Pro:wght@300;400;600;700&display=swap');
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i id="schoolLogo" class="fas fa-graduation-cap text-2xl theme-text mr-2 icon-hover"></i>
+                        <span id="schoolNameHeader" class="font-bold text-xl text-gray-800">SMP Nusantara Krian</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" onclick="showPage('home')" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2 font-medium">Beranda</a>
+                    <a href="#" onclick="showPage('profile')" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2 font-medium">Profil</a>
+                    <a href="#" onclick="showPage('news')" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2 font-medium">Berita</a>
+                    <a href="#" onclick="showPage('gallery')" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2 font-medium">Galeri</a>
+                    <a href="#" onclick="showPage('contact')" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2 font-medium">Kontak</a>
+                    <button onclick="showLoginModal()" class="theme-primary text-white px-4 py-2 rounded-lg btn-hover glow-hover">
+                        <i class="fas fa-user mr-2"></i>Admin
+                    </button>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" class="text-gray-700 hover:text-blue-600">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#" onclick="showPage('home')" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Beranda</a>
+                <a href="#" onclick="showPage('profile')" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Profil</a>
+                <a href="#" onclick="showPage('news')" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Berita</a>
+                <a href="#" onclick="showPage('gallery')" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Galeri</a>
+                <a href="#" onclick="showPage('contact')" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Kontak</a>
+                <button onclick="showLoginModal()" class="block w-full text-left px-3 py-2 text-blue-600">Admin Login</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="pt-16">
+        <!-- Home Page -->
+        <div id="homePage" class="page">
+            <!-- Hero Section -->
+            <section class="hero-bg text-white py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h1 id="heroTitle" class="text-4xl md:text-6xl font-bold mb-6 fade-in pulse-hover">SMP Nusantara Krian</h1>
+                    <p id="heroSubtitle" class="text-xl md:text-2xl mb-8 slide-in-left">Membentuk Generasi Unggul dan Berkarakter</p>
+                    <button onclick="showPage('profile')" class="bg-white theme-text px-8 py-3 rounded-lg font-semibold btn-hover glow-hover slide-in-right">
+                        Pelajari Lebih Lanjut
+                    </button>
+                </div>
+            </section>
+
+            <!-- Quick Info -->
+            <section class="py-16 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="text-center card-hover bg-gray-50 p-6 rounded-lg glow-hover">
+                            <i class="fas fa-users text-4xl theme-text mb-4 icon-hover"></i>
+                            <h3 class="text-xl font-semibold mb-2 text-hover">Siswa Aktif</h3>
+                            <p class="text-gray-600">Lebih dari 500 siswa berprestasi</p>
+                        </div>
+                        <div class="text-center card-hover bg-gray-50 p-6 rounded-lg glow-hover">
+                            <i class="fas fa-chalkboard-teacher text-4xl text-green-600 mb-4 icon-hover"></i>
+                            <h3 class="text-xl font-semibold mb-2 text-hover">Guru Berkualitas</h3>
+                            <p class="text-gray-600">Tenaga pengajar profesional dan berpengalaman</p>
+                        </div>
+                        <div class="text-center card-hover bg-gray-50 p-6 rounded-lg glow-hover">
+                            <i class="fas fa-trophy text-4xl text-yellow-600 mb-4 icon-hover"></i>
+                            <h3 class="text-xl font-semibold mb-2 text-hover">Prestasi Gemilang</h3>
+                            <p class="text-gray-600">Berbagai penghargaan tingkat nasional</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Latest News -->
+            <section class="py-16 bg-gray-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-3xl font-bold text-center mb-12">Berita Terbaru</h2>
+                    <div id="homeNewsContainer" class="grid md:grid-cols-3 gap-8">
+                        <!-- News will be loaded here -->
+                    </div>
+                    <div class="text-center mt-8">
+                        <button onclick="showPage('news')" class="theme-primary text-white px-6 py-3 rounded-lg btn-hover glow-hover">
+                            Lihat Semua Berita
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profilePage" class="page hidden">
+            <section class="py-16 bg-white">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h1 class="text-4xl font-bold text-center mb-12">Profil Sekolah</h1>
+                    
+                    <div class="bg-gray-50 rounded-lg p-8 mb-8">
+                        <h2 class="text-2xl font-semibold mb-4">Tentang SMP Nusantara Krian</h2>
+                        <div id="schoolProfile" class="text-gray-700 leading-relaxed">
+                            <p>SMP Nusantara Krian adalah sekolah menengah pertama yang berkomitmen untuk memberikan pendidikan berkualitas tinggi dengan mengintegrasikan nilai-nilai karakter dan prestasi akademik. Didirikan dengan visi untuk mencetak generasi penerus bangsa yang unggul, berkarakter, dan siap menghadapi tantangan masa depan.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-blue-50 rounded-lg p-6">
+                            <h3 class="text-xl font-semibold mb-4 text-blue-800">
+                                <i class="fas fa-eye mr-2"></i>Visi
+                            </h3>
+                            <div id="schoolVision" class="text-gray-700">
+                                <p>Menjadi sekolah unggulan yang menghasilkan lulusan berkarakter, berprestasi, dan siap berkompetisi di era global dengan tetap menjunjung tinggi nilai-nilai budaya bangsa.</p>
+                            </div>
+                        </div>
+                        <div class="bg-green-50 rounded-lg p-6">
+                            <h3 class="text-xl font-semibold mb-4 text-green-800">
+                                <i class="fas fa-bullseye mr-2"></i>Misi
+                            </h3>
+                            <div id="schoolMission" class="text-gray-700">
+                                <ul class="list-disc list-inside space-y-2">
+                                    <li>Menyelenggarakan pendidikan yang berkualitas dan berkarakter</li>
+                                    <li>Mengembangkan potensi siswa secara optimal</li>
+                                    <li>Menciptakan lingkungan belajar yang kondusif dan inovatif</li>
+                                    <li>Membangun kerjasama dengan berbagai pihak</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- News Page -->
+        <div id="newsPage" class="page hidden">
+            <section class="py-16 bg-white">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h1 class="text-4xl font-bold text-center mb-12">Berita Sekolah</h1>
+                    <div id="newsContainer" class="space-y-8">
+                        <!-- News will be loaded here -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Gallery Page -->
+        <div id="galleryPage" class="page hidden">
+            <section class="py-16 bg-white">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h1 class="text-4xl font-bold text-center mb-12">Galeri Foto</h1>
+                    <div id="galleryContainer" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                        <!-- Gallery will be loaded here -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contactPage" class="page hidden">
+            <section class="py-16 bg-white">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h1 class="text-4xl font-bold text-center mb-12">Kontak Kami</h1>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-gray-50 rounded-lg p-6">
+                            <h3 class="text-xl font-semibold mb-6">Informasi Kontak</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <i class="fas fa-map-marker-alt text-blue-600 mt-1 mr-3"></i>
+                                    <div>
+                                        <p class="font-medium">Alamat</p>
+                                        <p class="text-gray-600">Jl. Pendidikan No. 123, Krian, Sidoarjo, Jawa Timur 61262</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-phone text-blue-600 mr-3"></i>
+                                    <div>
+                                        <p class="font-medium">Telepon</p>
+                                        <p class="text-gray-600">(031) 8941234</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-envelope text-blue-600 mr-3"></i>
+                                    <div>
+                                        <p class="font-medium">Email</p>
+                                        <p class="text-gray-600">info@smpnusantarakrian.sch.id</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-clock text-blue-600 mr-3"></i>
+                                    <div>
+                                        <p class="font-medium">Jam Operasional</p>
+                                        <p class="text-gray-600">Senin - Jumat: 07:00 - 15:00 WIB</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-blue-50 rounded-lg p-6">
+                            <h3 class="text-xl font-semibold mb-6">Kirim Pesan</h3>
+                            <form class="space-y-4" onsubmit="handleContactForm(event)">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Nama</label>
+                                    <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Email</label>
+                                    <input type="email" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Pesan</label>
+                                    <textarea rows="4" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">
+                                    Kirim Pesan
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="adminDashboard" class="page hidden">
+            <div class="min-h-screen bg-gray-100">
+                <!-- Dashboard Header -->
+                <div class="bg-white shadow">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="flex justify-between items-center py-4">
+                            <h1 class="text-2xl font-bold text-gray-900">Dashboard Admin</h1>
+                            <button onclick="logout()" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition">
+                                <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Content -->
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                    <!-- Dashboard Tabs -->
+                    <div class="mb-8">
+                        <div class="border-b border-gray-200">
+                            <nav class="-mb-px flex space-x-8 overflow-x-auto">
+                                <button onclick="showDashboardTab('news')" class="dashboard-tab active py-2 px-1 border-b-2 border-blue-500 font-medium text-sm text-blue-600 whitespace-nowrap">
+                                    <i class="fas fa-newspaper mr-2"></i>Kelola Berita
+                                </button>
+                                <button onclick="showDashboardTab('gallery')" class="dashboard-tab py-2 px-1 border-b-2 border-transparent font-medium text-sm text-gray-500 hover:text-gray-700 whitespace-nowrap">
+                                    <i class="fas fa-images mr-2"></i>Kelola Galeri
+                                </button>
+                                <button onclick="showDashboardTab('profile')" class="dashboard-tab py-2 px-1 border-b-2 border-transparent font-medium text-sm text-gray-500 hover:text-gray-700 whitespace-nowrap">
+                                    <i class="fas fa-school mr-2"></i>Kelola Profil
+                                </button>
+                                <button onclick="showDashboardTab('appearance')" class="dashboard-tab py-2 px-1 border-b-2 border-transparent font-medium text-sm text-gray-500 hover:text-gray-700 whitespace-nowrap">
+                                    <i class="fas fa-palette mr-2"></i>Pengaturan Tampilan
+                                </button>
+                            </nav>
+                        </div>
+                    </div>
+
+                    <!-- News Management -->
+                    <div id="dashboardNews" class="dashboard-content">
+                        <div class="bg-white rounded-lg shadow p-6 mb-6">
+                            <h2 class="text-xl font-semibold mb-4">Tambah/Edit Berita</h2>
+                            <form id="newsForm" class="space-y-4">
+                                <input type="hidden" id="newsId">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Judul Berita</label>
+                                    <input type="text" id="newsTitle" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Tanggal</label>
+                                    <input type="date" id="newsDate" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Isi Berita</label>
+                                    <textarea id="newsContent" rows="6" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Foto Berita</label>
+                                    <input type="file" id="newsImage" accept="image/*" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div class="flex space-x-4">
+                                    <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">
+                                        <i class="fas fa-save mr-2"></i>Simpan Berita
+                                    </button>
+                                    <button type="button" onclick="resetNewsForm()" class="bg-gray-600 text-white px-6 py-2 rounded-lg hover:bg-gray-700 transition">
+                                        <i class="fas fa-times mr-2"></i>Batal
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <h2 class="text-xl font-semibold mb-4">Daftar Berita</h2>
+                            <div id="adminNewsContainer" class="space-y-4">
+                                <!-- News list will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Management -->
+                    <div id="dashboardGallery" class="dashboard-content hidden">
+                        <div class="bg-white rounded-lg shadow p-6 mb-6">
+                            <h2 class="text-xl font-semibold mb-4">Upload Foto</h2>
+                            <form id="galleryForm" class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Pilih Foto</label>
+                                    <input type="file" id="galleryImage" accept="image/*" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Keterangan (Opsional)</label>
+                                    <input type="text" id="galleryCaption" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">
+                                    <i class="fas fa-upload mr-2"></i>Upload Foto
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <h2 class="text-xl font-semibold mb-4">Galeri Foto</h2>
+                            <div id="adminGalleryContainer" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                                <!-- Gallery will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Management -->
+                    <div id="dashboardProfile" class="dashboard-content hidden">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-white rounded-lg shadow p-6">
+                                <h2 class="text-xl font-semibold mb-4">Edit Profil Sekolah</h2>
+                                <form id="profileForm" class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-medium mb-2">Profil Sekolah</label>
+                                        <textarea id="profileText" rows="8" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                                    </div>
+                                    <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">
+                                        <i class="fas fa-save mr-2"></i>Simpan Profil
+                                    </button>
+                                </form>
+                            </div>
+
+                            <div class="space-y-6">
+                                <div class="bg-white rounded-lg shadow p-6">
+                                    <h2 class="text-xl font-semibold mb-4">Edit Visi</h2>
+                                    <form id="visionForm" class="space-y-4">
+                                        <div>
+                                            <textarea id="visionText" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                                        </div>
+                                        <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">
+                                            <i class="fas fa-save mr-2"></i>Simpan Visi
+                                        </button>
+                                    </form>
+                                </div>
+
+                                <div class="bg-white rounded-lg shadow p-6">
+                                    <h2 class="text-xl font-semibold mb-4">Edit Misi</h2>
+                                    <form id="missionForm" class="space-y-4">
+                                        <div>
+                                            <textarea id="missionText" rows="6" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                                        </div>
+                                        <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">
+                                            <i class="fas fa-save mr-2"></i>Simpan Misi
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Appearance Management -->
+                    <div id="dashboardAppearance" class="dashboard-content hidden">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <!-- Logo & Header Settings -->
+                            <div class="bg-white rounded-lg shadow p-6">
+                                <h2 class="text-xl font-semibold mb-4">Logo & Header</h2>
+                                <form id="logoForm" class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-medium mb-2">Logo Sekolah</label>
+                                        <input type="file" id="logoImage" accept="image/*" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        <div id="logoPreview" class="mt-2 hidden">
+                                            <img id="logoPreviewImg" src="" alt="Logo Preview" class="h-16 w-auto">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium mb-2">Nama Sekolah</label>
+                                        <input type="text" id="schoolName" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="SMP Nusantara Krian">
+                                    </div>
+                                    <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">
+                                        <i class="fas fa-save mr-2"></i>Simpan Logo & Header
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Background Settings -->
+                            <div class="bg-white rounded-lg shadow p-6">
+                                <h2 class="text-xl font-semibold mb-4">Latar Belakang Hero</h2>
+                                <form id="backgroundForm" class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-medium mb-2">Tipe Background</label>
+                                        <select id="backgroundType" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                            <option value="gradient">Gradient</option>
+                                            <option value="image">Gambar</option>
+                                            <option value="solid">Warna Solid</option>
+                                        </select>
+                                    </div>
+                                    <div id="gradientSettings">
+                                        <label class="block text-sm font-medium mb-2">Warna Gradient</label>
+                                        <div class="flex space-x-2">
+                                            <input type="color" id="gradientColor1" value="#1e40af" class="w-16 h-10 border border-gray-300 rounded">
+                                            <input type="color" id="gradientColor2" value="#059669" class="w-16 h-10 border border-gray-300 rounded">
+                                        </div>
+                                    </div>
+                                    <div id="imageSettings" class="hidden">
+                                        <label class="block text-sm font-medium mb-2">Upload Gambar Background</label>
+                                        <input type="file" id="backgroundImage" accept="image/*" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    </div>
+                                    <div id="solidSettings" class="hidden">
+                                        <label class="block text-sm font-medium mb-2">Warna Background</label>
+                                        <input type="color" id="solidColor" value="#1e40af" class="w-16 h-10 border border-gray-300 rounded">
+                                    </div>
+                                    <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">
+                                        <i class="fas fa-save mr-2"></i>Simpan Background
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Theme Color Settings -->
+                            <div class="bg-white rounded-lg shadow p-6">
+                                <h2 class="text-xl font-semibold mb-4">Warna Tema</h2>
+                                <form id="themeForm" class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-medium mb-2">Warna Utama</label>
+                                        <div class="grid grid-cols-4 gap-2">
+                                            <button type="button" onclick="selectThemeColor('#1e40af')" class="theme-color-btn w-12 h-12 rounded-lg border-2 border-gray-300" style="background-color: #1e40af;" data-color="#1e40af"></button>
+                                            <button type="button" onclick="selectThemeColor('#059669')" class="theme-color-btn w-12 h-12 rounded-lg border-2 border-gray-300" style="background-color: #059669;" data-color="#059669"></button>
+                                            <button type="button" onclick="selectThemeColor('#dc2626')" class="theme-color-btn w-12 h-12 rounded-lg border-2 border-gray-300" style="background-color: #dc2626;" data-color="#dc2626"></button>
+                                            <button type="button" onclick="selectThemeColor('#7c3aed')" class="theme-color-btn w-12 h-12 rounded-lg border-2 border-gray-300" style="background-color: #7c3aed;" data-color="#7c3aed"></button>
+                                            <button type="button" onclick="selectThemeColor('#ea580c')" class="theme-color-btn w-12 h-12 rounded-lg border-2 border-gray-300" style="background-color: #ea580c;" data-color="#ea580c"></button>
+                                            <button type="button" onclick="selectThemeColor('#0891b2')" class="theme-color-btn w-12 h-12 rounded-lg border-2 border-gray-300" style="background-color: #0891b2;" data-color="#0891b2"></button>
+                                            <button type="button" onclick="selectThemeColor('#be185d')" class="theme-color-btn w-12 h-12 rounded-lg border-2 border-gray-300" style="background-color: #be185d;" data-color="#be185d"></button>
+                                            <button type="button" onclick="selectThemeColor('#374151')" class="theme-color-btn w-12 h-12 rounded-lg border-2 border-gray-300" style="background-color: #374151;" data-color="#374151"></button>
+                                        </div>
+                                        <input type="color" id="customThemeColor" class="mt-2 w-full h-10 border border-gray-300 rounded" onchange="selectThemeColor(this.value)">
+                                    </div>
+                                    <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">
+                                        <i class="fas fa-save mr-2"></i>Terapkan Tema
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Font Settings -->
+                            <div class="bg-white rounded-lg shadow p-6">
+                                <h2 class="text-xl font-semibold mb-4">Pengaturan Font</h2>
+                                <form id="fontForm" class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-medium mb-2">Jenis Font</label>
+                                        <select id="fontFamily" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                            <option value="Inter, sans-serif">Inter (Default)</option>
+                                            <option value="Poppins, sans-serif">Poppins</option>
+                                            <option value="Roboto, sans-serif">Roboto</option>
+                                            <option value="Open Sans, sans-serif">Open Sans</option>
+                                            <option value="Lato, sans-serif">Lato</option>
+                                            <option value="Montserrat, sans-serif">Montserrat</option>
+                                            <option value="Nunito, sans-serif">Nunito</option>
+                                            <option value="Source Sans Pro, sans-serif">Source Sans Pro</option>
+                                        </select>
+                                    </div>
+                                    <div class="p-4 bg-gray-50 rounded-lg">
+                                        <p id="fontPreview" class="text-lg">Contoh teks dengan font yang dipilih. SMP Nusantara Krian - Membentuk Generasi Unggul dan Berkarakter.</p>
+                                    </div>
+                                    <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">
+                                        <i class="fas fa-save mr-2"></i>Terapkan Font
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4">
+            <h2 class="text-2xl font-bold mb-6 text-center">Login Admin</h2>
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-2">Username</label>
+                    <input type="text" id="username" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Password</label>
+                    <input type="password" id="password" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">
+                    Login
+                </button>
+                <button type="button" onclick="hideLoginModal()" class="w-full bg-gray-600 text-white py-2 rounded-lg hover:bg-gray-700 transition">
+                    Batal
+                </button>
+            </form>
+            <div id="loginError" class="hidden mt-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2024 SMP Nusantara Krian. Semua hak dilindungi.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Global variables
+        let currentPage = 'home';
+        let isLoggedIn = false;
+        let currentDashboardTab = 'news';
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeData();
+            loadContent();
+            loadAppearanceSettings();
+            showPage('home');
+        });
+
+        // Initialize default data if not exists
+        function initializeData() {
+            if (!localStorage.getItem('schoolNews')) {
+                const defaultNews = [
+                    {
+                        id: 1,
+                        title: 'Penerimaan Siswa Baru Tahun Ajaran 2024/2025',
+                        content: 'SMP Nusantara Krian membuka pendaftaran siswa baru untuk tahun ajaran 2024/2025. Pendaftaran dibuka mulai tanggal 1 Januari hingga 31 Maret 2024. Informasi lengkap dapat dilihat di website sekolah atau datang langsung ke sekolah.',
+                        date: '2024-01-15',
+                        image: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDQwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjMzMzIi8+Cjx0ZXh0IHg9IjIwMCIgeT0iMTAwIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2Ij5QZW5lcmltYWFuIFNpc3dhIEJhcnU8L3RleHQ+Cjwvc3ZnPg=='
+                    },
+                    {
+                        id: 2,
+                        title: 'Prestasi Siswa dalam Olimpiade Matematika',
+                        content: 'Siswa SMP Nusantara Krian meraih juara 1 dalam Olimpiade Matematika tingkat Kabupaten Sidoarjo. Prestasi ini membanggakan dan menunjukkan kualitas pendidikan di sekolah kami.',
+                        date: '2024-01-10',
+                        image: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDQwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjRkZENzAwIi8+Cjx0ZXh0IHg9IjIwMCIgeT0iMTAwIiBmaWxsPSIjMzMzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiPk9saW1waWFkZSBNYXRlbWF0aWthPC90ZXh0Pgo8L3N2Zz4='
+                    }
+                ];
+                localStorage.setItem('schoolNews', JSON.stringify(defaultNews));
+            }
+
+            if (!localStorage.getItem('schoolGallery')) {
+                const defaultGallery = [
+                    {
+                        id: 1,
+                        image: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDMwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjNDI4NUY0Ii8+Cjx0ZXh0IHg9IjE1MCIgeT0iMTUwIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0Ij5LZWdpYXRhbiBTZWtvbGFoPC90ZXh0Pgo8L3N2Zz4=',
+                        caption: 'Kegiatan Pembelajaran'
+                    },
+                    {
+                        id: 2,
+                        image: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDMwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjMTA5OTY5Ii8+Cjx0ZXh0IHg9IjE1MCIgeT0iMTUwIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0Ij5PbGFocmFnYTwvdGV4dD4KPC9zdmc+',
+                        caption: 'Kegiatan Olahraga'
+                    }
+                ];
+                localStorage.setItem('schoolGallery', JSON.stringify(defaultGallery));
+            }
+
+            if (!localStorage.getItem('schoolProfile')) {
+                const defaultProfile = {
+                    profile: 'SMP Nusantara Krian adalah sekolah menengah pertama yang berkomitmen untuk memberikan pendidikan berkualitas tinggi dengan mengintegrasikan nilai-nilai karakter dan prestasi akademik. Didirikan dengan visi untuk mencetak generasi penerus bangsa yang unggul, berkarakter, dan siap menghadapi tantangan masa depan.',
+                    vision: 'Menjadi sekolah unggulan yang menghasilkan lulusan berkarakter, berprestasi, dan siap berkompetisi di era global dengan tetap menjunjung tinggi nilai-nilai budaya bangsa.',
+                    mission: '• Menyelenggarakan pendidikan yang berkualitas dan berkarakter\n• Mengembangkan potensi siswa secara optimal\n• Menciptakan lingkungan belajar yang kondusif dan inovatif\n• Membangun kerjasama dengan berbagai pihak'
+                };
+                localStorage.setItem('schoolProfile', JSON.stringify(defaultProfile));
+            }
+        }
+
+        // Load content from localStorage
+        function loadContent() {
+            loadNews();
+            loadGallery();
+            loadProfile();
+        }
+
+        // Page navigation
+        function showPage(page) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+            
+            // Show selected page
+            document.getElementById(page + 'Page').classList.remove('hidden');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('text-blue-600');
+                link.classList.add('text-gray-700');
+            });
+            
+            currentPage = page;
+            
+            // Close mobile menu
+            document.getElementById('mobileMenu').classList.add('hidden');
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Login functionality
+        function showLoginModal() {
+            document.getElementById('loginModal').classList.remove('hidden');
+            document.getElementById('loginModal').classList.add('flex');
+        }
+
+        function hideLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+            document.getElementById('loginModal').classList.remove('flex');
+            document.getElementById('loginForm').reset();
+            document.getElementById('loginError').classList.add('hidden');
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Simple authentication (username: admin, password: admin123)
+            if (username === 'admin' && password === 'admin123') {
+                isLoggedIn = true;
+                hideLoginModal();
+                showAdminDashboard();
+            } else {
+                document.getElementById('loginError').textContent = 'Username atau password salah!';
+                document.getElementById('loginError').classList.remove('hidden');
+            }
+        });
+
+        function logout() {
+            isLoggedIn = false;
+            showPage('home');
+        }
+
+        function showAdminDashboard() {
+            document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+            document.getElementById('adminDashboard').classList.remove('hidden');
+            loadAdminContent();
+        }
+
+        // Dashboard tab navigation
+        function showDashboardTab(tab) {
+            // Update tab buttons
+            document.querySelectorAll('.dashboard-tab').forEach(t => {
+                t.classList.remove('active', 'border-blue-500', 'text-blue-600');
+                t.classList.add('border-transparent', 'text-gray-500');
+            });
+            
+            event.target.classList.add('active', 'border-blue-500', 'text-blue-600');
+            event.target.classList.remove('border-transparent', 'text-gray-500');
+            
+            // Show/hide content
+            document.querySelectorAll('.dashboard-content').forEach(c => c.classList.add('hidden'));
+            document.getElementById('dashboard' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.remove('hidden');
+            
+            currentDashboardTab = tab;
+            
+            if (tab === 'profile') {
+                loadProfileForm();
+            } else if (tab === 'appearance') {
+                loadAppearanceForm();
+            }
+        }
+
+        // News management
+        function loadNews() {
+            const news = JSON.parse(localStorage.getItem('schoolNews') || '[]');
+            
+            // Load for home page (latest 3)
+            const homeContainer = document.getElementById('homeNewsContainer');
+            homeContainer.innerHTML = '';
+            news.slice(0, 3).forEach(item => {
+                homeContainer.innerHTML += createNewsCard(item, false);
+            });
+            
+            // Load for news page (all)
+            const newsContainer = document.getElementById('newsContainer');
+            newsContainer.innerHTML = '';
+            news.forEach(item => {
+                newsContainer.innerHTML += createNewsArticle(item);
+            });
+        }
+
+        function createNewsCard(news, isAdmin = false) {
+            const date = new Date(news.date).toLocaleDateString('id-ID');
+            return `
+                <div class="bg-white rounded-lg shadow card-hover overflow-hidden">
+                    <img src="${news.image}" alt="${news.title}" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <p class="text-sm text-gray-500 mb-2">${date}</p>
+                        <h3 class="text-xl font-semibold mb-3">${news.title}</h3>
+                        <p class="text-gray-600 mb-4">${news.content.substring(0, 100)}...</p>
+                        ${isAdmin ? `
+                            <div class="flex space-x-2">
+                                <button onclick="editNews(${news.id})" class="bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700">
+                                    <i class="fas fa-edit mr-1"></i>Edit
+                                </button>
+                                <button onclick="deleteNews(${news.id})" class="bg-red-600 text-white px-3 py-1 rounded text-sm hover:bg-red-700">
+                                    <i class="fas fa-trash mr-1"></i>Hapus
+                                </button>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function createNewsArticle(news) {
+            const date = new Date(news.date).toLocaleDateString('id-ID');
+            return `
+                <article class="bg-white rounded-lg shadow p-6">
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <img src="${news.image}" alt="${news.title}" class="w-full md:w-64 h-48 object-cover rounded-lg">
+                        <div class="flex-1">
+                            <p class="text-sm text-gray-500 mb-2">${date}</p>
+                            <h2 class="text-2xl font-bold mb-4">${news.title}</h2>
+                            <p class="text-gray-700 leading-relaxed">${news.content}</p>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        function loadAdminContent() {
+            loadAdminNews();
+            loadAdminGallery();
+        }
+
+        function loadAdminNews() {
+            const news = JSON.parse(localStorage.getItem('schoolNews') || '[]');
+            const container = document.getElementById('adminNewsContainer');
+            container.innerHTML = '';
+            
+            news.forEach(item => {
+                container.innerHTML += createNewsCard(item, true);
+            });
+        }
+
+        document.getElementById('newsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            saveNews();
+        });
+
+        function saveNews() {
+            const id = document.getElementById('newsId').value;
+            const title = document.getElementById('newsTitle').value;
+            const date = document.getElementById('newsDate').value;
+            const content = document.getElementById('newsContent').value;
+            const imageFile = document.getElementById('newsImage').files[0];
+            
+            if (!title || !date || !content) {
+                alert('Semua field harus diisi!');
+                return;
+            }
+            
+            const news = JSON.parse(localStorage.getItem('schoolNews') || '[]');
+            
+            if (imageFile) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const newsItem = {
+                        id: id ? parseInt(id) : Date.now(),
+                        title,
+                        date,
+                        content,
+                        image: e.target.result
+                    };
+                    
+                    if (id) {
+                        const index = news.findIndex(n => n.id === parseInt(id));
+                        news[index] = newsItem;
+                    } else {
+                        news.unshift(newsItem);
+                    }
+                    
+                    localStorage.setItem('schoolNews', JSON.stringify(news));
+                    loadNews();
+                    loadAdminNews();
+                    resetNewsForm();
+                };
+                reader.readAsDataURL(imageFile);
+            } else if (id) {
+                // Editing without new image
+                const index = news.findIndex(n => n.id === parseInt(id));
+                news[index] = { ...news[index], title, date, content };
+                localStorage.setItem('schoolNews', JSON.stringify(news));
+                loadNews();
+                loadAdminNews();
+                resetNewsForm();
+            } else {
+                alert('Pilih gambar untuk berita!');
+            }
+        }
+
+        function editNews(id) {
+            const news = JSON.parse(localStorage.getItem('schoolNews') || '[]');
+            const item = news.find(n => n.id === id);
+            
+            if (item) {
+                document.getElementById('newsId').value = item.id;
+                document.getElementById('newsTitle').value = item.title;
+                document.getElementById('newsDate').value = item.date;
+                document.getElementById('newsContent').value = item.content;
+            }
+        }
+
+        function deleteNews(id) {
+            if (confirm('Yakin ingin menghapus berita ini?')) {
+                const news = JSON.parse(localStorage.getItem('schoolNews') || '[]');
+                const filtered = news.filter(n => n.id !== id);
+                localStorage.setItem('schoolNews', JSON.stringify(filtered));
+                loadNews();
+                loadAdminNews();
+            }
+        }
+
+        function resetNewsForm() {
+            document.getElementById('newsForm').reset();
+            document.getElementById('newsId').value = '';
+        }
+
+        // Gallery management
+        function loadGallery() {
+            const gallery = JSON.parse(localStorage.getItem('schoolGallery') || '[]');
+            const container = document.getElementById('galleryContainer');
+            container.innerHTML = '';
+            
+            gallery.forEach(item => {
+                container.innerHTML += `
+                    <div class="gallery-item bg-gray-200 rounded-lg overflow-hidden">
+                        <img src="${item.image}" alt="${item.caption}" class="w-full h-full object-cover">
+                    </div>
+                `;
+            });
+        }
+
+        function loadAdminGallery() {
+            const gallery = JSON.parse(localStorage.getItem('schoolGallery') || '[]');
+            const container = document.getElementById('adminGalleryContainer');
+            container.innerHTML = '';
+            
+            gallery.forEach(item => {
+                container.innerHTML += `
+                    <div class="relative group">
+                        <img src="${item.image}" alt="${item.caption}" class="w-full h-32 object-cover rounded-lg">
+                        <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center">
+                            <button onclick="deleteGalleryItem(${item.id})" class="bg-red-600 text-white px-3 py-1 rounded text-sm hover:bg-red-700">
+                                <i class="fas fa-trash mr-1"></i>Hapus
+                            </button>
+                        </div>
+                        ${item.caption ? `<p class="text-sm text-gray-600 mt-1">${item.caption}</p>` : ''}
+                    </div>
+                `;
+            });
+        }
+
+        document.getElementById('galleryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            saveGalleryItem();
+        });
+
+        function saveGalleryItem() {
+            const imageFile = document.getElementById('galleryImage').files[0];
+            const caption = document.getElementById('galleryCaption').value;
+            
+            if (!imageFile) {
+                alert('Pilih gambar untuk diupload!');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const gallery = JSON.parse(localStorage.getItem('schoolGallery') || '[]');
+                const newItem = {
+                    id: Date.now(),
+                    image: e.target.result,
+                    caption: caption || ''
+                };
+                
+                gallery.unshift(newItem);
+                localStorage.setItem('schoolGallery', JSON.stringify(gallery));
+                loadGallery();
+                loadAdminGallery();
+                document.getElementById('galleryForm').reset();
+            };
+            reader.readAsDataURL(imageFile);
+        }
+
+        function deleteGalleryItem(id) {
+            if (confirm('Yakin ingin menghapus foto ini?')) {
+                const gallery = JSON.parse(localStorage.getItem('schoolGallery') || '[]');
+                const filtered = gallery.filter(g => g.id !== id);
+                localStorage.setItem('schoolGallery', JSON.stringify(filtered));
+                loadGallery();
+                loadAdminGallery();
+            }
+        }
+
+        // Profile management
+        function loadProfile() {
+            const profile = JSON.parse(localStorage.getItem('schoolProfile') || '{}');
+            
+            document.getElementById('schoolProfile').innerHTML = `<p>${profile.profile || ''}</p>`;
+            document.getElementById('schoolVision').innerHTML = `<p>${profile.vision || ''}</p>`;
+            
+            if (profile.mission) {
+                const missions = profile.mission.split('\n').filter(m => m.trim());
+                document.getElementById('schoolMission').innerHTML = `
+                    <ul class="list-disc list-inside space-y-2">
+                        ${missions.map(m => `<li>${m.replace('•', '').trim()}</li>`).join('')}
+                    </ul>
+                `;
+            }
+        }
+
+        function loadProfileForm() {
+            const profile = JSON.parse(localStorage.getItem('schoolProfile') || '{}');
+            
+            document.getElementById('profileText').value = profile.profile || '';
+            document.getElementById('visionText').value = profile.vision || '';
+            document.getElementById('missionText').value = profile.mission || '';
+        }
+
+        document.getElementById('profileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            saveProfile();
+        });
+
+        document.getElementById('visionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            saveVision();
+        });
+
+        document.getElementById('missionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            saveMission();
+        });
+
+        function saveProfile() {
+            const profile = JSON.parse(localStorage.getItem('schoolProfile') || '{}');
+            profile.profile = document.getElementById('profileText').value;
+            localStorage.setItem('schoolProfile', JSON.stringify(profile));
+            loadProfile();
+            alert('Profil berhasil disimpan!');
+        }
+
+        function saveVision() {
+            const profile = JSON.parse(localStorage.getItem('schoolProfile') || '{}');
+            profile.vision = document.getElementById('visionText').value;
+            localStorage.setItem('schoolProfile', JSON.stringify(profile));
+            loadProfile();
+            alert('Visi berhasil disimpan!');
+        }
+
+        function saveMission() {
+            const profile = JSON.parse(localStorage.getItem('schoolProfile') || '{}');
+            profile.mission = document.getElementById('missionText').value;
+            localStorage.setItem('schoolProfile', JSON.stringify(profile));
+            loadProfile();
+            alert('Misi berhasil disimpan!');
+        }
+
+        // Contact form handler
+        function handleContactForm(e) {
+            e.preventDefault();
+            alert('Terima kasih! Pesan Anda telah dikirim. Kami akan segera menghubungi Anda.');
+            e.target.reset();
+        }
+
+        // Auto-save functionality for forms
+        document.addEventListener('input', function(e) {
+            if (e.target.closest('#adminDashboard')) {
+                // Auto-save is handled by form submissions in this implementation
+                // You could add debounced auto-save here if needed
+            }
+        });
+
+        // Appearance Settings Management
+        function initializeAppearanceData() {
+            if (!localStorage.getItem('appearanceSettings')) {
+                const defaultSettings = {
+                    logo: '',
+                    schoolName: 'SMP Nusantara Krian',
+                    backgroundType: 'gradient',
+                    gradientColor1: '#1e40af',
+                    gradientColor2: '#059669',
+                    backgroundImage: '',
+                    solidColor: '#1e40af',
+                    themeColor: '#1e40af',
+                    fontFamily: 'Inter, sans-serif'
+                };
+                localStorage.setItem('appearanceSettings', JSON.stringify(defaultSettings));
+            }
+        }
+
+        function loadAppearanceSettings() {
+            initializeAppearanceData();
+            const settings = JSON.parse(localStorage.getItem('appearanceSettings'));
+            
+            // Apply logo
+            if (settings.logo) {
+                const logoElement = document.getElementById('schoolLogo');
+                logoElement.innerHTML = `<img src="${settings.logo}" alt="Logo" class="h-8 w-auto">`;
+            }
+            
+            // Apply school name
+            document.getElementById('schoolNameHeader').textContent = settings.schoolName;
+            document.getElementById('heroTitle').textContent = settings.schoolName;
+            
+            // Apply background
+            applyBackground(settings);
+            
+            // Apply theme color
+            applyThemeColor(settings.themeColor);
+            
+            // Apply font
+            applyFont(settings.fontFamily);
+        }
+
+        function loadAppearanceForm() {
+            const settings = JSON.parse(localStorage.getItem('appearanceSettings'));
+            
+            document.getElementById('schoolName').value = settings.schoolName;
+            document.getElementById('backgroundType').value = settings.backgroundType;
+            document.getElementById('gradientColor1').value = settings.gradientColor1;
+            document.getElementById('gradientColor2').value = settings.gradientColor2;
+            document.getElementById('solidColor').value = settings.solidColor;
+            document.getElementById('fontFamily').value = settings.fontFamily;
+            
+            // Show/hide background settings
+            toggleBackgroundSettings(settings.backgroundType);
+            
+            // Update font preview
+            updateFontPreview(settings.fontFamily);
+            
+            // Highlight selected theme color
+            document.querySelectorAll('.theme-color-btn').forEach(btn => {
+                btn.classList.remove('ring-4', 'ring-blue-300');
+                if (btn.dataset.color === settings.themeColor) {
+                    btn.classList.add('ring-4', 'ring-blue-300');
+                }
+            });
+        }
+
+        function applyBackground(settings) {
+            const heroSection = document.querySelector('.hero-bg');
+            
+            switch (settings.backgroundType) {
+                case 'gradient':
+                    heroSection.style.background = `linear-gradient(135deg, ${settings.gradientColor1} 0%, ${settings.gradientColor2} 100%)`;
+                    break;
+                case 'image':
+                    if (settings.backgroundImage) {
+                        heroSection.style.background = `linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(${settings.backgroundImage})`;
+                        heroSection.style.backgroundSize = 'cover';
+                        heroSection.style.backgroundPosition = 'center';
+                    }
+                    break;
+                case 'solid':
+                    heroSection.style.background = settings.solidColor;
+                    break;
+            }
+        }
+
+        function applyThemeColor(color) {
+            const root = document.documentElement;
+            root.style.setProperty('--primary-color', color);
+            
+            // Calculate hover color (slightly darker)
+            const hoverColor = adjustBrightness(color, -20);
+            root.style.setProperty('--primary-hover', hoverColor);
+        }
+
+        function adjustBrightness(hex, percent) {
+            const num = parseInt(hex.replace("#", ""), 16);
+            const amt = Math.round(2.55 * percent);
+            const R = (num >> 16) + amt;
+            const G = (num >> 8 & 0x00FF) + amt;
+            const B = (num & 0x0000FF) + amt;
+            return "#" + (0x1000000 + (R < 255 ? R < 1 ? 0 : R : 255) * 0x10000 +
+                (G < 255 ? G < 1 ? 0 : G : 255) * 0x100 +
+                (B < 255 ? B < 1 ? 0 : B : 255)).toString(16).slice(1);
+        }
+
+        function applyFont(fontFamily) {
+            document.body.style.fontFamily = fontFamily;
+        }
+
+        // Form event listeners
+        document.getElementById('logoForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            saveLogo();
+        });
+
+        document.getElementById('backgroundForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            saveBackground();
+        });
+
+        document.getElementById('themeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            saveTheme();
+        });
+
+        document.getElementById('fontForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            saveFont();
+        });
+
+        // Background type change handler
+        document.getElementById('backgroundType').addEventListener('change', function(e) {
+            toggleBackgroundSettings(e.target.value);
+        });
+
+        // Font preview handler
+        document.getElementById('fontFamily').addEventListener('change', function(e) {
+            updateFontPreview(e.target.value);
+        });
+
+        // Logo preview handler
+        document.getElementById('logoImage').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('logoPreview').classList.remove('hidden');
+                    document.getElementById('logoPreviewImg').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        function toggleBackgroundSettings(type) {
+            document.getElementById('gradientSettings').classList.toggle('hidden', type !== 'gradient');
+            document.getElementById('imageSettings').classList.toggle('hidden', type !== 'image');
+            document.getElementById('solidSettings').classList.toggle('hidden', type !== 'solid');
+        }
+
+        function updateFontPreview(fontFamily) {
+            document.getElementById('fontPreview').style.fontFamily = fontFamily;
+        }
+
+        function selectThemeColor(color) {
+            document.querySelectorAll('.theme-color-btn').forEach(btn => {
+                btn.classList.remove('ring-4', 'ring-blue-300');
+            });
+            
+            const selectedBtn = document.querySelector(`[data-color="${color}"]`);
+            if (selectedBtn) {
+                selectedBtn.classList.add('ring-4', 'ring-blue-300');
+            }
+            
+            document.getElementById('customThemeColor').value = color;
+            
+            // Apply immediately for preview
+            applyThemeColor(color);
+        }
+
+        function saveLogo() {
+            const settings = JSON.parse(localStorage.getItem('appearanceSettings'));
+            const schoolName = document.getElementById('schoolName').value;
+            const logoFile = document.getElementById('logoImage').files[0];
+            
+            settings.schoolName = schoolName;
+            
+            if (logoFile) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    settings.logo = e.target.result;
+                    localStorage.setItem('appearanceSettings', JSON.stringify(settings));
+                    loadAppearanceSettings();
+                    alert('Logo dan nama sekolah berhasil disimpan!');
+                };
+                reader.readAsDataURL(logoFile);
+            } else {
+                localStorage.setItem('appearanceSettings', JSON.stringify(settings));
+                loadAppearanceSettings();
+                alert('Nama sekolah berhasil disimpan!');
+            }
+        }
+
+        function saveBackground() {
+            const settings = JSON.parse(localStorage.getItem('appearanceSettings'));
+            const backgroundType = document.getElementById('backgroundType').value;
+            
+            settings.backgroundType = backgroundType;
+            settings.gradientColor1 = document.getElementById('gradientColor1').value;
+            settings.gradientColor2 = document.getElementById('gradientColor2').value;
+            settings.solidColor = document.getElementById('solidColor').value;
+            
+            const backgroundFile = document.getElementById('backgroundImage').files[0];
+            
+            if (backgroundFile && backgroundType === 'image') {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    settings.backgroundImage = e.target.result;
+                    localStorage.setItem('appearanceSettings', JSON.stringify(settings));
+                    loadAppearanceSettings();
+                    alert('Background berhasil disimpan!');
+                };
+                reader.readAsDataURL(backgroundFile);
+            } else {
+                localStorage.setItem('appearanceSettings', JSON.stringify(settings));
+                loadAppearanceSettings();
+                alert('Background berhasil disimpan!');
+            }
+        }
+
+        function saveTheme() {
+            const settings = JSON.parse(localStorage.getItem('appearanceSettings'));
+            const themeColor = document.getElementById('customThemeColor').value;
+            
+            settings.themeColor = themeColor;
+            localStorage.setItem('appearanceSettings', JSON.stringify(settings));
+            loadAppearanceSettings();
+            alert('Tema warna berhasil diterapkan!');
+        }
+
+        function saveFont() {
+            const settings = JSON.parse(localStorage.getItem('appearanceSettings'));
+            const fontFamily = document.getElementById('fontFamily').value;
+            
+            settings.fontFamily = fontFamily;
+            localStorage.setItem('appearanceSettings', JSON.stringify(settings));
+            loadAppearanceSettings();
+            alert('Font berhasil diterapkan!');
+        }
+
+        // Set today's date as default for news form
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('newsDate').value = today;
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9761d076b0a240b9',t:'MTc1NjM2MzE5Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
